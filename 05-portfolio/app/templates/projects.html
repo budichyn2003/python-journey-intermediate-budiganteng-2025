@@ -1,0 +1,88 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<section class="projects-section py-5">
+    <div class="container">
+        <h2 class="display-4 text-center mb-3">My Projects</h2>
+        <p class="lead text-center mb-5">A selection of my recent work and personal projects.</p>
+
+        <!-- Project Filters -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="d-flex justify-content-center flex-wrap">
+                    <button class="btn btn-outline-primary me-2 mb-2 active" data-filter="all">All</button>
+                    <button class="btn btn-outline-primary me-2 mb-2" data-filter="web">Web Development</button>
+                    <button class="btn btn-outline-primary me-2 mb-2" data-filter="api">API</button>
+                    <button class="btn btn-outline-primary mb-2" data-filter="python">Python</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4 project-item" data-category="{{ project.category }}">
+                <div class="card h-100 border-0 shadow">
+                    {% if project.image %}
+                    <img src="{{ url_for('static', filename='img/projects/' + project.image) }}" 
+                         class="card-img-top" 
+                         alt="{{ project.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h3 class="h5 card-title">{{ project.title }}</h3>
+                        <p class="card-text">{{ project.description }}</p>
+                        <div class="tech-stack mb-3">
+                            {% for tech in project.technologies %}
+                            <span class="badge bg-secondary me-1">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        {% if project.demo_url %}
+                        <a href="{{ project.demo_url }}" class="btn btn-primary btn-sm me-2" target="_blank">
+                            <i class="fas fa-external-link-alt me-1"></i>Live Demo
+                        </a>
+                        {% endif %}
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" class="btn btn-outline-dark btn-sm" target="_blank">
+                            <i class="fab fa-github me-1"></i>Source Code
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const projectItems = document.querySelectorAll('.project-item');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const filter = this.dataset.filter;
+            
+            // Update active button state
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Filter projects
+            projectItems.forEach(item => {
+                if (filter === 'all' || item.dataset.category === filter) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}

@@ -1,0 +1,65 @@
+[
+    {
+        "id": 1,
+        "title": "E-Commerce Platform",
+        "description": "A full-featured e-commerce platform built with Python Flask and SQLAlchemy. Includes user authentication, product management, shopping cart, and payment integration.",
+        "image": "ecommerce.jpg",
+        "technologies": ["Python", "Flask", "SQLAlchemy", "Bootstrap", "Stripe"],
+        "category": "web",
+        "github_url": "https://github.com/yourusername/ecommerce",
+        "demo_url": "https://ecommerce-demo.herokuapp.com",
+        "featured": true
+    },
+    {
+        "id": 2,
+        "title": "Task Management API",
+        "description": "RESTful API for task management built with FastAPI. Features JWT authentication, task CRUD operations, and task sharing between users.",
+        "image": "task-api.jpg",
+        "technologies": ["Python", "FastAPI", "PostgreSQL", "Docker"],
+        "category": "api",
+        "github_url": "https://github.com/yourusername/task-api",
+        "demo_url": "https://task-api-docs.herokuapp.com",
+        "featured": true
+    },
+    {
+        "id": 3,
+        "title": "Personal Blog Platform",
+        "description": "A modern blog platform with markdown support, categories, tags, and a clean, responsive design.",
+        "image": "blog-platform.jpg",
+        "technologies": ["Python", "Flask", "MongoDB", "React"],
+        "category": "web",
+        "github_url": "https://github.com/yourusername/blog-platform",
+        "demo_url": "https://blog-platform-demo.herokuapp.com",
+        "featured": true
+    },
+    {
+        "id": 4,
+        "title": "Weather Dashboard",
+        "description": "Real-time weather dashboard that displays current conditions and forecasts using data from multiple weather APIs.",
+        "image": "weather-app.jpg",
+        "technologies": ["Python", "Flask", "Charts.js", "APIs"],
+        "category": "web",
+        "github_url": "https://github.com/yourusername/weather-dashboard",
+        "demo_url": null
+    },
+    {
+        "id": 5,
+        "title": "URL Shortener",
+        "description": "Simple yet powerful URL shortening service with click tracking and analytics.",
+        "image": "url-shortener.jpg",
+        "technologies": ["Python", "FastAPI", "Redis", "Vue.js"],
+        "category": "api",
+        "github_url": "https://github.com/yourusername/url-shortener",
+        "demo_url": "https://url-demo.herokuapp.com"
+    },
+    {
+        "id": 6,
+        "title": "Image Processing API",
+        "description": "API for real-time image processing and manipulation using Python's PIL library.",
+        "image": "image-api.jpg",
+        "technologies": ["Python", "FastAPI", "Pillow", "AWS S3"],
+        "category": "api",
+        "github_url": "https://github.com/yourusername/image-api",
+        "demo_url": null
+    }
+]

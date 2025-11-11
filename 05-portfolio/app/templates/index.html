@@ -1,0 +1,178 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h1 class="display-3 fw-bold mb-4">Hi, I'm Your Name</h1>
+                <p class="lead mb-4">
+                    Full Stack Developer specializing in Python and modern web technologies.
+                    I create robust and scalable web applications with a focus on user experience.
+                </p>
+                <div class="d-grid gap-2 d-md-flex">
+                    <a href="{{ url_for('main.projects') }}" class="btn btn-primary btn-lg me-md-2">View My Work</a>
+                    <a href="{{ url_for('main.contact') }}" class="btn btn-outline-primary btn-lg">Get in Touch</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="{{ url_for('static', filename='img/hero-image.svg') }}" 
+                     class="img-fluid" 
+                     alt="Developer illustration">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="featured-projects py-5">
+    <div class="container">
+        <h2 class="display-5 text-center mb-5">Featured Projects</h2>
+        <div class="row g-4">
+            {% for project in featured_projects %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    {% if project.image %}
+                    <img src="{{ url_for('static', filename='img/projects/' + project.image) }}"
+                         class="card-img-top"
+                         alt="{{ project.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h3 class="h5 card-title">{{ project.title }}</h3>
+                        <p class="card-text">{{ project.description }}</p>
+                        <div class="tech-stack mb-3">
+                            {% for tech in project.technologies %}
+                            <span class="badge bg-secondary me-1">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        {% if project.demo_url %}
+                        <a href="{{ project.demo_url }}" class="btn btn-primary btn-sm me-2" target="_blank">
+                            Live Demo
+                        </a>
+                        {% endif %}
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" class="btn btn-outline-dark btn-sm" target="_blank">
+                            Source Code
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{{ url_for('main.projects') }}" class="btn btn-outline-primary">
+                View All Projects
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="skills py-5 bg-light">
+    <div class="container">
+        <h2 class="display-5 text-center mb-5">Skills & Technologies</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">
+                            <i class="fas fa-code text-primary me-2"></i>Backend Development
+                        </h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">Python (Flask, FastAPI)</li>
+                            <li class="mb-2">Node.js & Express</li>
+                            <li class="mb-2">SQL & Database Design</li>
+                            <li class="mb-2">RESTful APIs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">
+                            <i class="fas fa-palette text-primary me-2"></i>Frontend Development
+                        </h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">HTML5 & CSS3</li>
+                            <li class="mb-2">JavaScript (ES6+)</li>
+                            <li class="mb-2">React & Vue.js</li>
+                            <li class="mb-2">Responsive Design</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">
+                            <i class="fas fa-tools text-primary me-2"></i>Tools & DevOps
+                        </h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">Git & GitHub</li>
+                            <li class="mb-2">Docker</li>
+                            <li class="mb-2">AWS Services</li>
+                            <li class="mb-2">CI/CD Pipelines</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Blog Posts Section -->
+<section class="latest-posts py-5">
+    <div class="container">
+        <h2 class="display-5 text-center mb-5">Latest Blog Posts</h2>
+        <div class="row g-4">
+            {% for post in latest_posts %}
+            <div class="col-md-4">
+                <article class="card h-100 border-0 shadow-sm">
+                    {% if post.image %}
+                    <img src="{{ url_for('static', filename='img/blog/' + post.image) }}"
+                         class="card-img-top"
+                         alt="{{ post.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-primary me-2">{{ post.category }}</span>
+                            <small class="text-muted">{{ post.date }}</small>
+                        </div>
+                        <h3 class="h5 card-title">{{ post.title }}</h3>
+                        <p class="card-text">{{ post.excerpt }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="{{ url_for('main.blog_post', post_id=post.id) }}" class="btn btn-outline-primary btn-sm">
+                            Read More
+                        </a>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{{ url_for('main.blog') }}" class="btn btn-outline-primary">
+                View All Posts
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA Section -->
+<section class="contact-cta py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="display-5 mb-4">Let's Work Together</h2>
+        <p class="lead mb-4">Have a project in mind? Let's discuss how I can help bring your ideas to life.</p>
+        <a href="{{ url_for('main.contact') }}" class="btn btn-light btn-lg">
+            Get in Touch
+        </a>
+    </div>
+</section>
+{% endblock %}

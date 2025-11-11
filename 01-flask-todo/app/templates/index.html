@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Todo List{% endblock %}
+
+{% block header %}My Todo List{% endblock %}
+
+{% block content %}
+    <div class="add-todo">
+        <form action="{{ url_for('add') }}" method="POST">
+            <input type="text" name="title" placeholder="Enter task title" required>
+            <input type="text" name="description" placeholder="Enter task description">
+            <button type="submit">Add Task</button>
+        </form>
+    </div>
+
+    <div class="todo-list">
+        {% for todo in todos %}
+            <div class="todo-item {% if todo.completed %}completed{% endif %}">
+                <div class="todo-content">
+                    <h3>{{ todo.title }}</h3>
+                    {% if todo.description %}
+                        <p>{{ todo.description }}</p>
+                    {% endif %}
+                    <small>Created: {{ todo.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                </div>
+                <div class="todo-actions">
+                    <a href="{{ url_for('toggle', id=todo.id) }}" class="btn btn-toggle">
+                        {% if todo.completed %}Undo{% else %}Complete{% endif %}
+                    </a>
+                    <a href="{{ url_for('edit', id=todo.id) }}" class="btn btn-edit">Edit</a>
+                    <a href="{{ url_for('delete', id=todo.id) }}" class="btn btn-delete" onclick="return confirm('Are you sure?')">Delete</a>
+                </div>
+            </div>
+        {% else %}
+            <p class="no-todos">No tasks yet! Add your first task above.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

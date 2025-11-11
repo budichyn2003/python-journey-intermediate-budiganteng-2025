@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Profile</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        {% if current_user.profile_picture %}
+                            <img src="{{ url_for('static', filename='uploads/' + current_user.profile_picture) }}" 
+                                 class="img-fluid rounded-circle mb-3" alt="Profile Picture"
+                                 style="max-width: 200px;">
+                        {% else %}
+                            <img src="{{ url_for('static', filename='img/default-avatar.png') }}" 
+                                 class="img-fluid rounded-circle mb-3" alt="Default Profile Picture"
+                                 style="max-width: 200px;">
+                        {% endif %}
+                    </div>
+                    <div class="col-md-8">
+                        <form method="POST" action="" enctype="multipart/form-data">
+                            {{ form.hidden_tag() }}
+                            <div class="form-group">
+                                {{ form.username.label }}
+                                {{ form.username(class="form-control") }}
+                                {% for error in form.username.errors %}
+                                    <span class="text-danger">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="form-group">
+                                {{ form.email.label }}
+                                {{ form.email(class="form-control") }}
+                                {% for error in form.email.errors %}
+                                    <span class="text-danger">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="form-group">
+                                {{ form.bio.label }}
+                                {{ form.bio(class="form-control", rows=4) }}
+                                {% for error in form.bio.errors %}
+                                    <span class="text-danger">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="form-group">
+                                {{ form.profile_picture.label }}
+                                {{ form.profile_picture(class="form-control-file") }}
+                                {% for error in form.profile_picture.errors %}
+                                    <span class="text-danger">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="form-group">
+                                {{ form.submit(class="btn btn-primary") }}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h4>My Posts</h4>
+            </div>
+            <div class="card-body">
+                {% if current_user.posts %}
+                    <div class="list-group">
+                        {% for post in current_user.posts %}
+                            <a href="{{ url_for('blog.post', post_id=post.id) }}" 
+                               class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h5 class="mb-1">{{ post.title }}</h5>
+                                    <small>{{ post.created_at.strftime('%Y-%m-%d') }}</small>
+                                </div>
+                                <p class="mb-1">{{ post.content[:200] }}...</p>
+                                <small>{{ post.comments|length }} comments</small>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">You haven't created any posts yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

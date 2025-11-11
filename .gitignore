@@ -1,0 +1,108 @@
+# ========================
+# Global gitignore for this workspace (root)
+# ========================
+
+# Python bytecode
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+downloads/
+*.egg-info/
+pip-wheel-metadata/
+.eggs/
+*.egg
+
+# Virtual environments (covers nested project venvs)
+venv/
+env/
+.venv/
+**/venv/
+**/env/
+**/.venv/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing and coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+
+# Type checkers
+.mypy_cache/
+.pyre/
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.*
+
+# Logs
+*.log
+logs/
+
+# Databases
+*.sqlite3
+*.db
+
+# Node / frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Misc
+*.bak
+*.tmp
+*.swp
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Coverage reports
+coverage.xml
+
+# Local instance folder (Flask)
+instance/
+
+# Other generated files
+*.pyc
+*.pyo
+*.pyd
+
+# Terraform / cloud build artifacts
+.terraform/
+.aws-sam/
+.serverless/
+
+# Keep sample data and templates tracked
+# NOTE: "content/" is intentionally NOT ignored so sample JSON and templates remain in repo
+
+# End of file

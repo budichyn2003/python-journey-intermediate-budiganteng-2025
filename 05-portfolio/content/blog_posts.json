@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "title": "Building a RESTful API with FastAPI",
+        "excerpt": "Learn how to create a robust and efficient RESTful API using FastAPI, including authentication, database integration, and testing.",
+        "content": "# Building a RESTful API with FastAPI\n\nFastAPI is a modern, fast (high-performance) web framework for building APIs with Python 3.6+ based on standard Python type hints. In this tutorial, we'll walk through creating a complete RESTful API...\n\n[Rest of the blog post content...]",
+        "image": "fastapi-post.jpg",
+        "category": "Backend Development",
+        "tags": ["Python", "FastAPI", "API", "Web Development"],
+        "date": "2024-01-15",
+        "read_time": 8,
+        "featured": true
+    },
+    {
+        "id": 2,
+        "title": "Python Best Practices for Clean Code",
+        "excerpt": "Discover essential Python best practices and patterns that will help you write cleaner, more maintainable code.",
+        "content": "# Python Best Practices for Clean Code\n\nWriting clean and maintainable code is crucial for any software project. In this post, we'll explore Python best practices...\n\n[Rest of the blog post content...]",
+        "image": "python-clean-code.jpg",
+        "category": "Programming",
+        "tags": ["Python", "Clean Code", "Best Practices"],
+        "date": "2024-01-10",
+        "read_time": 10,
+        "featured": true
+    },
+    {
+        "id": 3,
+        "title": "Introduction to Docker for Python Developers",
+        "excerpt": "A comprehensive guide to using Docker for Python application development and deployment.",
+        "content": "# Introduction to Docker for Python Developers\n\nDocker has become an essential tool in modern software development. Let's learn how to use it effectively with Python...\n\n[Rest of the blog post content...]",
+        "image": "docker-python.jpg",
+        "category": "DevOps",
+        "tags": ["Docker", "Python", "DevOps", "Deployment"],
+        "date": "2024-01-05",
+        "read_time": 12,
+        "featured": true
+    },
+    {
+        "id": 4,
+        "title": "Understanding Python Decorators",
+        "excerpt": "Deep dive into Python decorators: what they are, how they work, and when to use them in your code.",
+        "content": "# Understanding Python Decorators\n\nDecorators are a powerful feature in Python that allows you to modify or enhance functions without directly changing their source code...\n\n[Rest of the blog post content...]",
+        "image": "python-decorators.jpg",
+        "category": "Programming",
+        "tags": ["Python", "Decorators", "Advanced Python"],
+        "date": "2023-12-28",
+        "read_time": 7,
+        "featured": false
+    },
+    {
+        "id": 5,
+        "title": "Web Security Best Practices with Flask",
+        "excerpt": "Learn essential security practices for building secure web applications with Flask.",
+        "content": "# Web Security Best Practices with Flask\n\nSecurity is crucial when building web applications. In this post, we'll explore common security threats and how to prevent them in Flask...\n\n[Rest of the blog post content...]",
+        "image": "flask-security.jpg",
+        "category": "Security",
+        "tags": ["Flask", "Security", "Web Development", "Python"],
+        "date": "2023-12-20",
+        "read_time": 9,
+        "featured": false
+    }
+]
